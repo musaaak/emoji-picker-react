@@ -18,8 +18,8 @@ export const SIZES: {
   {
     name: 'emoji-picker-react/cdn',
     js: 41.1,
-    data: 27.9,
-    total: 69.0,
+    data: 31.7,
+    total: 72.8,
     note: 'Data from jsDelivr, cached',
   },
 ];

@@ -63,7 +63,7 @@ sets and styling differ, so read the figures with the notes below.
 | Setup | JavaScript, min+brotli | Default data fetched at runtime | Data, brotli | First visit, total |
 | --- | --- | --- | --- | --- |
 | emoji-picker-react v5, main entry | 67.6 kB | None: English is bundled | — | 67.6 kB |
-| emoji-picker-react v5, `/cdn` entry | 41.1 kB | `emoji-picker-react@<installed version>/dist/data/emojis-en.mjs` on jsDelivr | 27.9 kB | 69.0 kB |
+| emoji-picker-react v5, `/cdn` entry | 41.1 kB | `emoji-picker-react@<installed version>/dist/data/emojis-en.mjs` on jsDelivr | 31.7 kB | 72.8 kB |
 | [Emoji Mart][mart-readme] 5.6.0 + React wrapper 1.1.1 | 24.1 kB | `@emoji-mart/data@latest/sets/15/native.json` on jsDelivr | 57.5 kB | 81.6 kB |
 | [Frimousse][frimousse-readme] 0.4.0 | 8.3 kB, unstyled | `emojibase-data@latest` English data and messages on jsDelivr | 68.0 kB | 76.4 kB, plus your CSS |
 | [emoji-picker-element][element-readme] 1.29.1 | 12.5 kB | `emoji-picker-element-data@^1/en/emojibase/data.json` on jsDelivr | 55.1 kB | 67.5 kB |
@@ -90,7 +90,9 @@ Method: each setup was a one-line application rendering the default picker with
 off so deferred chunks count) and compressed with Node's brotli at quality 11.
 Data payloads are the files each library's source requests by default, measured
 from the npm packages jsDelivr serves: `@emoji-mart/data` 1.2.1,
-`emojibase-data` 18.0.0 and `emoji-picker-element-data` 1.9.0. These figures are
+`emojibase-data` 18.0.0 and `emoji-picker-element-data` 1.9.0. jsDelivr sends
+those at this compression. It compresses the emoji-picker-react module less, so
+its figure is the size jsDelivr sent for version 5.4.0. These figures are
 about 1 kB above `npm run size`, which bundles with rolldown and leaves out the
 1 kB chunk the picker loads after it mounts.
 
